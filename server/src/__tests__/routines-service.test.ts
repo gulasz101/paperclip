@@ -1789,7 +1789,9 @@ describeEmbeddedPostgres("routine service live-execution coalescing", () => {
       .where(eq(routineRuns.id, run.id))
       .then((rows) => rows[0] ?? null);
 
-    expect(storedIssue?.title).toBe("daily run for ");
+    // Issue creation trims the title, so the rendered empty value leaves no trailing space.
+    expect(storedIssue?.title).toBe("daily run for");
+    expect(storedIssue?.title).not.toContain("{{");
     expect(storedIssue?.description).toBe("Day:  (empty = yesterday)\nDry run: no");
     expect(storedIssue?.description).not.toContain("{{");
     // Rendering fills the empty value; nothing empty is persisted as a resolved variable.
